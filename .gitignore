@@ -1,0 +1,12 @@
+# CMake build directories
+/build/
+/out/
+CMakeUserPresets.json
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Rendered images
+*.ppm
