@@ -1,5 +1,6 @@
 #include<iostream>
-
+#include"vec3.h"
+#include"color.h"
 int main() {
 	int image_width = 256;
 	int image_height = 256;
