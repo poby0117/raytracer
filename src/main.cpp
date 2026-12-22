@@ -64,11 +64,11 @@ color ray_color(const ray& r) {
 
 double hit_sphere(const point3& center, double radius, const ray& r) {
 	vec3 oc = center - r.origin();
-	auto a = dot(r.direction(), r.direction());
-	auto b = dot(-2 * r.direction(), oc);
-	auto c = dot(oc, oc) - radius * radius;
+	auto a = r.direction().length_squared();
+	auto b_prime = dot(r.direction(), oc);
+	auto c = oc.length_squared() - radius * radius;
 
-	auto D = b * b - 4 * a * c;
-	if (D >= 0) return (-b - std::sqrt(D)) / (2.0 * a);
+	auto D = b_prime*b_prime - a * c;
+	if (D >= 0) return (b_prime - std::sqrt(D)) / a;
 	else return -1.0;
 }
